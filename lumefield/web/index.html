@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumefield — camera moves for stills</title>
+<meta name="description" content="Drop in photos, choose a camera move for each, and get an MP4 back. Runs on your own machine: no account, no API key, nothing uploaded.">
+<link rel="stylesheet" href="/static/styles.css">
+<link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="topbar">
+  <a class="wordmark" href="/">
+    <span class="mark" aria-hidden="true"></span>
+    Lumefield
+  </a>
+  <p class="topnote" id="topnote">Camera moves for stills. Runs on this machine.</p>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Photos in.<br>Motion out.</h1>
+    <p class="lede">Drop in stills, pick a camera move for each one, and get an MP4 back. No account, no key, nothing leaves the machine.</p>
+  </section>
+
+  <div class="banner" id="banner" role="alert" hidden></div>
+
+  <section class="board">
+    <div class="panel shots-panel">
+      <div class="panel-head">
+        <h2>Shots</h2>
+        <span class="hint" id="shots-hint">Nothing yet</span>
+      </div>
+
+      <div class="dropzone" id="dropzone" tabindex="0" role="button"
+           aria-label="Add photos: drop them here or press to choose files">
+        <p class="drop-title">Drop photos here</p>
+        <p class="drop-sub">or click to choose. JPG, PNG, WebP, TIFF.</p>
+        <input type="file" id="file-input" accept="image/*" multiple hidden>
+        <button type="button" class="linkish" id="samples" hidden>Or load the five sample photos</button>
+      </div>
+
+      <ol class="shots" id="shots"></ol>
+    </div>
+
+    <aside class="panel settings-panel">
+      <div class="panel-head"><h2>The shot</h2></div>
+
+      <fieldset class="field">
+        <legend>Shape</legend>
+        <div class="chips" id="aspects"></div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Seconds per photo <output id="seconds-out">4.0s</output></legend>
+        <input type="range" id="seconds" min="2" max="8" step="0.5" value="4">
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Crossfade <output id="xfade-out">0.6s</output></legend>
+        <input type="range" id="xfade" min="0" max="1.5" step="0.1" value="0.6">
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Size</legend>
+        <div class="chips" id="heights"></div>
+      </fieldset>
+
+      <div class="readout">
+        <div><span class="k">Length</span><span class="v" id="length">—</span></div>
+        <div><span class="k">Output</span><span class="v" id="resolution">—</span></div>
+      </div>
+
+      <button class="primary" id="render" disabled>Render the shot</button>
+      <p class="footnote" id="engine-note">Rendered here with ffmpeg.</p>
+    </aside>
+  </section>
+
+  <section class="progress-card" id="progress-card" hidden>
+    <div class="progress-top">
+      <span id="progress-message">Starting</span>
+      <span id="progress-percent">0%</span>
+    </div>
+    <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+  </section>
+
+  <section class="result" id="result" hidden>
+    <div class="panel result-panel">
+      <div class="panel-head">
+        <h2>Your shot</h2>
+        <span class="hint" id="result-facts"></span>
+      </div>
+      <video id="player" controls loop muted playsinline poster=""></video>
+      <div class="result-actions" id="result-actions"></div>
+    </div>
+  </section>
+
+  <section class="library" id="library" hidden>
+    <div class="panel-head">
+      <h2>Earlier</h2>
+      <span class="hint">Saved on this machine</span>
+    </div>
+    <div class="library-strip" id="library-strip"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Lumefield keeps every render in <code id="home-path">~/Lumefield</code>. Nothing is uploaded and no network call is made.</p>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
